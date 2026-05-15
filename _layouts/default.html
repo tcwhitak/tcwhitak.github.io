@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ site.title }}{% if site.tagline %} — {{ site.tagline }}{% endif %}</title>
+  <meta name="description" content="{{ site.bio | default: site.tagline | default: site.title }}">
+
+  <meta property="og:title" content="{{ site.title }}">
+  <meta property="og:description" content="{{ site.bio | default: site.tagline | default: site.title }}">
+  <meta property="og:type" content="profile">
+
+  <link rel="icon" type="image/svg+xml" href="{{ '/favicon.svg' | relative_url }}">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+
+  <style>
+    :root {
+      --accent: {{ site.palette.accent | default: '#a63d2a' }};
+      --paper:  {{ site.palette.paper  | default: '#f4ede3' }};
+      --ink:    {{ site.palette.ink    | default: '#2b211b' }};
+    }
+  </style>
+</head>
+<body>
+  <canvas class="particles-bg" id="particles-bg" aria-hidden="true"></canvas>
+  {% assign link_count = 0 %}
+  {% for l in site.links %}{% if l.url and l.url != "" %}{% assign link_count = link_count | plus: 1 %}{% endif %}{% endfor %}
+
+  <main>
+  <section class="stage">
+    <article class="card" id="card" aria-label="Business card for {{ site.title }}">
+      <div class="card__flipper">
+
+      <div class="card__face card__face--front">
+      <div class="card__grain" aria-hidden="true"></div>
+
+      <button type="button" class="flip-btn" data-flip aria-label="Show QR code" title="Show QR code" aria-pressed="false">
+        {% include icon-svg.html name="qr" %}
+      </button>
+
+      {% assign has_tagline = false %}{% if site.tagline and site.tagline != "" %}{% assign has_tagline = true %}{% endif %}
+      {% assign has_location = false %}{% if site.location and site.location != "" %}{% assign has_location = true %}{% endif %}
+      {% assign has_bio = false %}{% if site.bio and site.bio != "" %}{% assign has_bio = true %}{% endif %}
+      <header class="card__head">
+        <div class="card__heading">
+          {% if site.avatar.url and site.avatar.url != "" %}
+            <img class="card__avatar{% if site.avatar.bw %} card__avatar--bw{% endif %}"
+                 src="{{ site.avatar.url }}"
+                 alt="{{ site.title }}"
+                 width="80" height="80"
+                 loading="eager" decoding="async">
+          {% endif %}
+          <div class="card__heading-text">
+            <h1 class="card__name">{{ site.title }}</h1>
+            {% if has_tagline or has_location %}
+              <p class="card__meta">
+                {% if has_tagline %}<span>{{ site.tagline }}</span>{% endif %}
+                {% if has_tagline and has_location %}<span class="card__dot" aria-hidden="true">·</span>{% endif %}
+                {% if has_location %}<span>{{ site.location }}</span>{% endif %}
+              </p>
+            {% endif %}
+          </div>
+        </div>
+        {% if has_bio %}
+          <p class="card__bio">{{ site.bio }}</p>
+        {% endif %}
+      </header>
+
+      <ul class="card__links">
+        {% if site.contact.email and site.contact.email != "" %}
+          <li><a href="mailto:{{ site.contact.email }}" class="link">
+            {% include icon.html name="email" %}
+            <span>{{ site.contact.email }}</span>
+          </a></li>
+        {% endif %}
+        {% if site.contact.phone and site.contact.phone != "" %}
+          <li><a href="tel:{{ site.contact.phone | replace: ' ', '' | replace: '-', '' | replace: '(', '' | replace: ')', '' }}" class="link">
+            {% include icon.html name="phone" %}
+            <span>{{ site.contact.phone }}</span>
+          </a></li>
+        {% endif %}
+        {% if site.contact.calendly and site.contact.calendly != "" %}
+          <li><a href="{{ site.contact.calendly }}" class="link" rel="noopener">
+            {% include icon.html name="calendar" %}
+            <span>Schedule time</span>
+          </a></li>
+        {% endif %}
+      </ul>
+
+      {% assign social_count = 0 %}
+      {% for s in site.socials %}{% if s.url and s.url != "" %}{% assign social_count = social_count | plus: 1 %}{% endif %}{% endfor %}
+      {% if social_count > 0 %}
+        <nav class="card__socials" aria-label="Social profiles">
+          {% for social in site.socials %}
+            {% if social.url and social.url != "" %}
+              {% assign aria = social.name | capitalize %}
+              {% if social.label and social.label != "" %}{% assign aria = aria | append: ' (' | append: social.label | append: ')' %}{% endif %}
+              <a href="{{ social.url }}" class="social" rel="noopener" aria-label="{{ aria }}" title="{{ aria }}">
+                {% include icon-svg.html name=social.name %}
+              </a>
+            {% endif %}
+          {% endfor %}
+        </nav>
+      {% endif %}
+
+      </div><!-- /.card__face--front -->
+
+      <div class="card__face card__face--back" inert>
+        <div class="card__grain" aria-hidden="true"></div>
+        <button type="button" class="flip-btn" data-flip aria-label="Back to card" title="Back to card">
+          {% include icon-svg.html name="close" %}
+        </button>
+        <div class="card__qr-stack">
+          <div id="qr" aria-label="QR code"></div>
+          <p class="card__scan-label" id="scan-label">Scan to save my contact</p>
+        </div>
+        <div class="qr-modes" role="group" aria-label="QR code contents">
+          <button type="button" class="qr-modes__btn" data-qr-mode="vcard" aria-pressed="true">Contact</button>
+          <button type="button" class="qr-modes__btn" data-qr-mode="url" aria-pressed="false">Site</button>
+        </div>
+        <a href="{{ '/' | append: site.vcard.filename | relative_url }}"
+           class="btn btn--primary"
+           download="{{ site.vcard.filename }}">
+          {% include icon.html name="download" %}
+          <span>Save contact</span>
+        </a>
+      </div><!-- /.card__face--back -->
+
+      </div><!-- /.card__flipper -->
+    </article>
+
+    {% if link_count > 0 %}
+      <a class="scroll-hint" href="#links" aria-label="See links">
+        <span>links</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </a>
+    {% endif %}
+  </section><!-- /.stage -->
+
+  {% if link_count > 0 %}
+    <section class="portfolio" id="links" aria-labelledby="links-heading">
+      <h2 class="portfolio__heading" id="links-heading">Links</h2>
+      <ul class="portfolio__list">
+        {% for l in site.links %}
+          {% if l.url and l.url != "" %}
+            {% assign domain = l.url | replace: 'https://', '' | replace: 'http://', '' | split: '/' | first %}
+            <li class="portfolio__item">
+              <a href="{{ l.url }}" class="portfolio__link" rel="noopener">
+                <span class="portfolio__icon" aria-hidden="true">
+                  {% assign icon_name = l.icon | default: "website" %}
+                  {% include icon-svg.html name=icon_name %}
+                </span>
+                <span class="portfolio__body">
+                  <span class="portfolio__name">{{ l.name }}</span>
+                  {% if l.description and l.description != "" %}
+                    <span class="portfolio__description">{{ l.description }}</span>
+                  {% else %}
+                    <span class="portfolio__description portfolio__description--muted">{{ domain }}</span>
+                  {% endif %}
+                </span>
+                <span class="portfolio__chevron" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+                </span>
+              </a>
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script src="{{ '/assets/js/card.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/particles.js' | relative_url }}" defer></script>
+</body>
+</html>

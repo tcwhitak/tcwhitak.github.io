@@ -1,0 +1,14 @@
+---
+---
+BEGIN:VCARD
+VERSION:3.0
+FN:{{ site.title }}
+N:{{ site.vcard.family_name }};{{ site.vcard.given_name }};;;
+{% if site.vcard.job_title and site.vcard.job_title != "" %}TITLE:{{ site.vcard.job_title }}
+{% endif %}{% if site.vcard.organization and site.vcard.organization != "" %}ORG:{{ site.vcard.organization }}
+{% endif %}{% if site.contact.email and site.contact.email != "" %}EMAIL;TYPE=INTERNET:{{ site.contact.email }}
+{% endif %}{% if site.contact.phone and site.contact.phone != "" %}TEL;TYPE=CELL,VOICE:{{ site.contact.phone }}
+{% endif %}{% if site.contact.calendly and site.contact.calendly != "" %}URL;TYPE=Calendly:{{ site.contact.calendly }}
+{% endif %}{% for social in site.socials %}{% if social.url and social.url != "" %}URL;TYPE={{ social.name | capitalize }}:{{ social.url }}
+{% endif %}{% endfor %}{% if site.bio and site.bio != "" %}NOTE:{{ site.bio }}
+{% endif %}END:VCARD

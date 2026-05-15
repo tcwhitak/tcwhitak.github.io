@@ -1,0 +1,84 @@
+# ============================================================
+# Personal card — edit this file to update your card.
+# Everything visible on the page comes from values below.
+# Leave a field blank ("") to hide that row.
+# ============================================================
+
+title: "Chad Whitaker"
+tagline: "Co-Founder at Kynetyk.ai"
+location: ""
+bio: ""
+
+# Profile photo. Leave url blank to hide.
+# Using github.com/<user>.png auto-updates with your GitHub avatar.
+# Replace with any stable image URL (or a path like /assets/img/me.jpg
+# if you commit a photo to the repo).
+avatar:
+  url: "https://github.com/tcwhitak.png?size=240"
+  bw: true   # render in black & white
+
+# Contact rows — blanks are skipped.
+contact:
+  email: "chad@kynetyk.ai"
+  phone: ""
+  calendly: ""
+
+# Links — projects/sites displayed below the card. Scroll cue appears
+# automatically when this list is non-empty. Description is optional —
+# leave blank and the domain is shown instead. `icon` accepts any name
+# from _includes/icon-svg.html (briefcase, cards, dice, website, etc.).
+links:
+  - name: "Kynetyk.ai"
+    url: "https://kynetyk.ai"
+    description: "Humans x AI"
+    icon: "briefcase"
+  - name: "house-rules.app"
+    url: "https://house-rules.app"
+    description: "Play cards with your agents — bring Claude, Codex, or your own to the table."
+    icon: "cards"
+
+# Social/profile rows — blanks are skipped.
+# `name` controls which icon renders. Supported: github, linkedin,
+# twitter, x, bluesky, mastodon, instagram, youtube, website.
+socials:
+  - name: github
+    url: "https://github.com/tcwhitak"
+    label: "tcwhitak"
+  - name: linkedin
+    url: "https://www.linkedin.com/in/chad-whitaker/"
+    label: "chad-whitaker"
+  - name: x
+    url: "https://x.com/tchadwhitaker"
+    label: "@tchadwhitaker"
+  - name: instagram
+    url: "https://www.instagram.com/tchadwhitaker/"
+    label: "@tchadwhitaker"
+  - name: telegram
+    url: "https://t.me/chad_whitaker"
+    label: "@chad_whitaker"
+
+# vCard / contact-file metadata.
+# Leave organization/job_title blank to omit from the .vcf.
+vcard:
+  filename: "chad-whitaker.vcf"
+  given_name: "Chad"
+  family_name: "Whitaker"
+  organization: "Kynetyk.ai"
+  job_title: "Co-Founder"
+
+# Color palette — change accent to taste.
+# (Named `palette` not `theme` because Jekyll reserves the `theme` key
+# for gem-based themes.)
+palette:
+  accent: "#a63d2a"      # burnt sienna
+  paper: "#f4ede3"       # warm off-white
+  ink: "#2b211b"         # deep espresso
+
+# Jekyll mechanics — usually no need to touch.
+markdown: kramdown
+plugins: []
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .gitignore
