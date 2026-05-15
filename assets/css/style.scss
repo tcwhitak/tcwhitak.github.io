@@ -245,6 +245,24 @@ body {
   justify-content: center;
   gap: 1.1rem;
   text-align: center;
+  visibility: hidden;
+  transition: visibility 0s linear 0.375s;
+}
+
+.card__face--front {
+  visibility: visible;
+  transition: visibility 0s linear 0.375s;
+}
+
+.card.is-flipped .card__face--front { visibility: hidden; }
+.card.is-flipped .card__face--back  { visibility: visible; }
+
+/* The back face is rotated 180° on its Y axis, which mirrors the X positioning
+   of its children. Move the close button to `left` so it renders at top-right
+   from the viewer's perspective once the card is flipped. */
+.card__face--back .flip-btn {
+  right: auto;
+  left: 0.85rem;
 }
 
 .card__grain {
@@ -545,5 +563,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .card,
-  .card__flipper { transition: none !important; }
+  .card__flipper,
+  .card__face--front,
+  .card__face--back { transition: none !important; }
 }
