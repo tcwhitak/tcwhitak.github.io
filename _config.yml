@@ -32,10 +32,6 @@ links:
     url: "https://kynetyk.ai"
     description: "Humans x AI"
     icon: "briefcase"
-  - name: "house-rules.app"
-    url: "https://house-rules.app"
-    description: "Play cards with your agents — bring Claude, Codex, or your own to the table."
-    icon: "cards"
 
 # Social/profile rows — blanks are skipped.
 # `name` controls which icon renders. Supported: github, linkedin,
